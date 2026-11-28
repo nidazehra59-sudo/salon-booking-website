@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glow Studio | Cancel Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Glow Studio</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Book Appointment</a>
+        <a href="cancel.html" aria-current="page">Cancel Booking</a>
+        <a href="admin.html">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+
+    <section class="hero">
+      <h1>Cancel Your Booking</h1>
+      <p>Enter your Booking ID and the email address you used when booking.</p>
+    </section>
+
+    <!-- Step 1: find the booking -->
+    <section class="card" id="lookupCard">
+      <form id="lookupForm" novalidate>
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="bookingId">Booking ID <span class="req">*</span></label>
+            <input type="text" id="bookingId" placeholder="e.g. BK-1C9AAC68" autocomplete="off" required>
+            <div class="error-text" id="errId" aria-live="polite"></div>
+          </div>
+
+          <div class="field full">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="error-text" id="errEmail" aria-live="polite"></div>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn btn-primary btn-block" id="findBtn">Find My Booking</button>
+          </div>
+        </div>
+
+        <div id="lookupMessage" class="alert hidden" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Step 2: show the booking and ask for confirmation -->
+    <section class="card confirmation hidden" id="detailsCard" aria-live="polite">
+      <h2 id="detailsTitle">Your booking</h2>
+      <div class="booking-id" id="dBookingId"></div>
+
+      <ul class="details-list">
+        <li><span>Name</span><span id="dName"></span></li>
+        <li><span>Service</span><span id="dService"></span></li>
+        <li><span>Date</span><span id="dDate"></span></li>
+        <li><span>Time</span><span id="dTime"></span></li>
+        <li><span>Status</span><span id="dStatus"></span></li>
+      </ul>
+
+      <div class="confirmation-actions">
+        <button type="button" class="btn btn-primary" id="cancelBtn">Cancel This Appointment</button>
+        <button type="button" class="btn btn-secondary" id="backBtn">Back</button>
+      </div>
+      <div id="detailsMessage" class="alert hidden" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>&copy; Glow Studio. All rights reserved.</footer>
+
+  <script src="cancel.js"></script>
+</body>
+</html>

@@ -74,7 +74,7 @@ function setSubmitting(isSubmitting) {
 dateInput.min = todayString();
 
 // ===== LOAD TIME SLOTS FROM THE BACKEND =====
-function renderSlots(allSlots, bookedSlots, previousValue) {
+function renderSlots(allSlots, bookedSlots, pastSlots, previousValue) {
   timeSelect.innerHTML = '';
 
   const placeholder = document.createElement('option');
@@ -89,6 +89,9 @@ function renderSlots(allSlots, bookedSlots, previousValue) {
     if (bookedSlots.indexOf(slot) !== -1) {
       option.textContent = slot + ' (Booked)';
       option.disabled = true;
+    } else if (pastSlots.indexOf(slot) !== -1) {
+      option.textContent = slot + ' (Passed)';
+      option.disabled = true;
     } else {
       option.textContent = slot;
       availableCount++;
@@ -100,11 +103,11 @@ function renderSlots(allSlots, bookedSlots, previousValue) {
 
   if (availableCount === 0) {
     placeholder.textContent = 'No slots available';
-    slotHelp.textContent = 'All time slots are booked on this date. Please choose another date.';
+    slotHelp.textContent = 'No time slots are available on this date. Please choose another date.';
   } else {
     slotHelp.textContent = availableCount + ' slot(s) available.';
     // Pehle chuna hua slot sirf tab rakho jab wo ab bhi available ho
-    if (previousValue && bookedSlots.indexOf(previousValue) === -1) {
+    if (previousValue && bookedSlots.indexOf(previousValue) === -1 && pastSlots.indexOf(previousValue) === -1) {
       timeSelect.value = previousValue;
     }
   }
@@ -135,7 +138,13 @@ async function loadSlots(date) {
     if (!data.success) {
       throw new Error(data.message || 'Could not load time slots.');
     }
-    renderSlots(data.allSlots, data.bookedSlots, previousValue);
+    if (data.closed) {
+      timeSelect.innerHTML = '<option value="">Salon closed</option>';
+      timeSelect.disabled = true;
+      slotHelp.textContent = 'The salon is closed on this date. Please choose another date.';
+      return;
+    }
+    renderSlots(data.allSlots, data.bookedSlots, data.pastSlots || [], previousValue);
   } catch (err) {
     if (requestId !== slotRequestId) return;
     timeSelect.innerHTML = '<option value="">Slots unavailable</option>';
@@ -401,3 +410,10 @@ function downloadVoucher() {
 
 downloadPdfBtn.addEventListener('click', downloadVoucher);
 downloadPdfBtn.disabled = true;
+// Page reload ke baad browser purani date khud bhar deta hai (change event nahi chalta).
+// Is liye page load hone par agar date pehle se bhari ho to slots dobara load karo.
+window.addEventListener('load', function () {
+  if (dateInput.value && dateInput.value >= todayString()) {
+    loadSlots(dateInput.value);
+  }
+});

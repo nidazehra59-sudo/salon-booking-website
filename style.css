@@ -399,3 +399,57 @@ footer {
     margin-right: 1rem;
   }
 }
+
+/* ===== Admin: search & filters ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.filters.hidden {
+  display: none;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.filter-search {
+  flex: 1 1 240px;
+}
+
+.result-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+}
+
+.empty-note {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+.result-count.hidden,
+.empty-note.hidden {
+  display: none;
+}
+
+/* Phone aur Email columns ke liye table thori chori */
+.table-wrap table {
+  min-width: 960px;
+}
+
+@media (max-width: 600px) {
+  .filter-field,
+  .filter-search {
+    flex: 1 1 100%;
+  }
+}
