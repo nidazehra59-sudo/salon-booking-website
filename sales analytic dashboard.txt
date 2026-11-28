@@ -1,0 +1,132 @@
+Mere paas Sales Analytics Dashboard banane ka ek detailed prompt hai. Main Notion par ek beginner-friendly digital product 
+bana rahi hoon jisme non-technical log Claude ki help se apna dashboard banana seekh saken.
+
+Main chahti hoon ke tum mere original prompt ko chhote, logical steps mein divide kar do,
+ taake students ek ek step follow karke poora dashboard bana saken.
+
+Har step ke liye:
+- Simple explanation do ke hum kya banane wale hain.
+- Claude ke liye professional copy-paste prompt do.
+- Expected result ka screenshot batane mein meri help karo.
+
+Khayal rahe ke har naya prompt previous code ko continue kare aur original prompt ka koi feature miss na ho.
+Maqsad ye hai ke ek beginner bhi bina coding knowledge ke ye complete project easily bana sake.
+Ab main apna original prompt share kar rahi hoon. Isay proper sequence mein divide karke meri Notion guide ready karne mein help karo.
+
+.master promt sales anylitics dashbord>>>>
+Act as a professional frontend developer and build a complete, modern **Sales Analytics Dashboard** from scratch.
+
+I want a fully working project using ONLY:
+- HTML
+- CSS
+- Vanilla JavaScript
+
+Do not use React, Node.js, or any backend.
+
+### 1. Project Structure
+Create a simple project that students can easily understand and run in VS Code.
+
+Prefer one self-contained `index.html` file with HTML, CSS, and JavaScript inside it.
+
+### 2. Dashboard Features
+Build a professional dashboard for a business owner who wants to analyze sales data.
+
+Include:
+
+- CSV file upload.
+- Automatically read uploaded CSV data.
+- Validate required columns: Date, Product, Category, Quantity, Price, City.
+- Show an error if required columns are missing.
+- Include a Load Sample Data button with at least 300 realistic sales records.
+
+### 3. Summary Cards
+Display automatically calculated:
+- Total Revenue
+- Total Orders / Sales Records
+- Total Units Sold
+- Average Order Value
+
+### 4. Interactive Charts
+Create these charts:
+- Monthly Revenue Chart
+- Top 5 Products Chart
+- Sales by Category Chart
+- Sales by City Chart
+
+Use Chart.js through CDN.
+
+### 5. Filters
+Add interactive filters:
+- City
+- Category
+- Start Month
+- End Month
+
+All dashboard cards, charts, insights, and tables must update when filters change.
+
+### 6. Automatic Business Insights
+Generate insights using JavaScript calculations, including:
+- Best performing month
+- Lowest performing month
+- Top-selling product
+- Highest revenue city
+- Month-over-month revenue growth percentage
+
+### 7. Sales Records Table
+Display uploaded sales records in a clean table.
+
+### 8. UI/UX Design
+Create a professional, premium-looking dashboard with:
+- Modern sidebar navigation
+- Sticky top header
+- Clean KPI cards
+- Beautiful charts
+- Responsive layout
+- Light and dark mode toggle
+- Professional typography
+- Smooth hover effects
+- Mobile-friendly design
+
+### 9. Important Functionality
+- Every button must work.
+- CSV upload must work.
+- Filters must update all dashboard data.
+- Charts must refresh when data changes.
+- Sample data must load correctly.
+- Show helpful messages when no data is available.
+- Handle invalid CSV files gracefully.
+
+### 10. Final Output
+Give me the complete working code in one `index.html` file.
+
+Do not give incomplete snippets or pseudocode.
+
+Make sure the project runs in a browser and can be opened using VS Code and Live Server.
+
+Before finishing, check the JavaScript logic for errors and ensure all features work properly.
+
+Explain briefly how to run the project in VS Code.
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
+>>>>>>>>>>>>>>>>>>>>>>notion banner promt>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Ab mujhe apne is Sales Analytics Dashboard project ke liye ek professional Notion cover banner design karwana hai.
+
+Banner mere project ke theme ke according hona chahiye. Ismein ek laptop show karo jiski screen par Sales
+ Analytics Dashboard nazar aa raha ho,
+ saath sales charts, revenue cards aur growth graphs bhi hon.
+
+Banner par "SALES ANALYTICS DASHBOARD" ka title aur "STEP-BY-STEP PROJECT GUIDE" likho.
+
+Dark navy blue background ke saath electric blue, cyan aur purple colors use karo. Design modern,
+ premium aur professional hona chahiye.
+
+Mujhe ye banner Notion page cover ke liye chahiye, isliye 1500 × 600 pixels ka wide horizontal design banao. 
+Text ko center ke safe area mein rakho taake Notion par upload karne ke baad crop na ho.
+
+
+
+
+
+
+https://wind-team-fff.notion.site/Sales-Analytics-Dashboard-Complete-Notion-Learning-Guide-41ca47a2baff803788f6c784833253f2

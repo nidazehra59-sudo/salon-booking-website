@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glow Studio | Book an Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Glow Studio</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Book Appointment</a>
+        <a href="admin.html">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+
+    <section class="hero">
+      <h1>Book Your Appointment</h1>
+      <p>Choose your service, pick a date and time, and we will take care of the rest.</p>
+    </section>
+
+    <!-- Booking form -->
+    <section class="card" id="formCard">
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required>
+            <div class="error-text" id="errName" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="error-text" id="errEmail" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 03001234567" autocomplete="tel" required>
+            <div class="error-text" id="errPhone" aria-live="polite"></div>
+          </div>
+
+          <div class="field full">
+            <label for="service">Service <span class="req">*</span></label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="Haircut">Haircut</option>
+              <option value="Hair Styling">Hair Styling</option>
+              <option value="Facial">Facial</option>
+              <option value="Hair Colour">Hair Colour</option>
+            </select>
+            <div class="error-text" id="errService" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="date">Appointment Date <span class="req">*</span></label>
+            <input type="date" id="date" name="date" required>
+            <div class="error-text" id="errDate" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="time">Available Time Slots <span class="req">*</span></label>
+            <select id="time" name="time" required disabled>
+              <option value="">Select a date first</option>
+            </select>
+            <div class="help-text" id="slotHelp"></div>
+            <div class="error-text" id="errTime" aria-live="polite"></div>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Book Appointment</button>
+          </div>
+        </div>
+
+        <div id="formMessage" class="alert hidden" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Confirmation (shown only after the backend confirms the booking) -->
+    <section class="card confirmation hidden" id="confirmCard" aria-live="polite">
+      <h2>Your appointment has been booked successfully!</h2>
+      <div class="booking-id" id="confirmBookingId"></div>
+
+      <ul class="details-list">
+        <li><span>Name</span><span id="confName"></span></li>
+        <li><span>Service</span><span id="confService"></span></li>
+        <li><span>Date</span><span id="confDate"></span></li>
+        <li><span>Time</span><span id="confTime"></span></li>
+        <li><span>Status</span><span id="confStatus"></span></li>
+      </ul>
+
+      <div class="confirmation-actions">
+        <button type="button" class="btn btn-primary" id="downloadPdfBtn">Download Appointment Voucher (PDF)</button>
+        <button type="button" class="btn btn-secondary" id="newBookingBtn">Book Another Appointment</button>
+      </div>
+      <div id="pdfMessage" class="alert hidden" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>&copy; Glow Studio. All rights reserved.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
